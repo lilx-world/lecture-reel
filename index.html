@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yuki Ip — Lecture &amp; Interview Editing Reel</title>
+  <meta name="description"
+    content="Multicam interview and lecture editing — synced sources, matched color, clean professional pacing. Broadcast background on CNA.">
+  <style>
+    /* ============================================================
+     Yuki Ip — LECTURE / INTERVIEW EDITING REEL
+     Single-file static page. Inline CSS/JS only, no build step.
+     Design: editorial / archival. Warm paper ground, ink type,
+     a monospace register for the craft detail.
+     Each piece is framed for LECTURE-RELEVANT CRAFT:
+     multicam sync, color matching, clean on-screen text/graphics,
+     pacing discipline, broadcast-grade delivery.
+     ============================================================ */
+
+    :root {
+      --paper: #f4f1ea;
+      --paper-2: #ebe6db;
+      --ink: #1c1a17;
+      --ink-soft: #4a463f;
+      --ink-faint: #8a8478;
+      --line: #d8d2c4;
+      --line-strong: #bcb4a2;
+
+      --accent: #7c3a2f;
+      --craft: #9a6a1d;
+
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+      --sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      --mono: "SF Mono", ui-monospace, "JetBrains Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+
+      --maxw: 920px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 18px;
+      line-height: 1.6;
+      background-image:
+        radial-gradient(circle at 20% 0%, rgba(0, 0, 0, 0.015), transparent 60%),
+        radial-gradient(circle at 90% 100%, rgba(0, 0, 0, 0.02), transparent 55%);
+    }
+
+    .wrap {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    ::selection {
+      background: rgba(124, 58, 47, 0.20);
+    }
+
+    /* ---------- masthead ---------- */
+    header.masthead {
+      padding: 64px 0 30px;
+      border-bottom: 1px solid var(--line-strong);
+    }
+
+    .kicker {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin: 0 0 22px;
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .kicker .dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    h1.title {
+      font-size: clamp(34px, 6vw, 56px);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin: 0 0 18px;
+      font-weight: 600;
+    }
+
+    h1.title em {
+      font-style: italic;
+      color: var(--ink-soft);
+    }
+
+    .lede {
+      font-size: clamp(18px, 2.4vw, 22px);
+      max-width: 64ch;
+      color: var(--ink-soft);
+      margin: 0 0 6px;
+    }
+
+    /* ---------- the note ---------- */
+    .gap-note {
+      margin: 40px 0 8px;
+      border-left: 3px solid var(--accent);
+      background: rgba(124, 58, 47, 0.055);
+      padding: 20px 24px;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .gap-note .gn-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 8px;
+      font-weight: 600;
+    }
+
+    .gap-note p {
+      margin: 0;
+      font-size: 17px;
+      color: var(--ink-soft);
+    }
+
+    .gap-note strong {
+      color: var(--ink);
+    }
+
+    /* ---------- index nav ---------- */
+    .index {
+      margin: 44px 0 4px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      border: 1px solid var(--line-strong);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .index a {
+      text-decoration: none;
+      color: var(--ink);
+      padding: 16px 18px;
+      border-right: 1px solid var(--line);
+      position: relative;
+      transition: background .18s ease;
+      display: block;
+    }
+
+    .index a:last-child {
+      border-right: none;
+    }
+
+    .index a:hover {
+      background: var(--paper-2);
+    }
+
+    .index a::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--accent);
+    }
+
+    .index .num {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-faint);
+      letter-spacing: 0.1em;
+    }
+
+    .index .nm {
+      font-weight: 600;
+      font-size: 16px;
+      margin-top: 4px;
+      line-height: 1.2;
+    }
+
+    .index .tp {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--ink-faint);
+      margin-top: 6px;
+    }
+
+    /* ---------- work sections ---------- */
+    section.work {
+      padding: 70px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .work-head {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .work-index {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--ink-faint);
+      letter-spacing: 0.1em;
+    }
+
+    .seg-chip {
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      color: #fff;
+      background: var(--accent);
+    }
+
+    h2.work-title {
+      font-size: clamp(28px, 4.5vw, 40px);
+      margin: 6px 0 4px;
+      letter-spacing: -0.015em;
+      font-weight: 600;
+    }
+
+    .credit {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      color: var(--ink-faint);
+      margin: 0 0 18px;
+    }
+
+    .work-sub {
+      color: var(--ink-soft);
+      margin: 0 0 28px;
+      max-width: 62ch;
+    }
+
+    /* video embed */
+    .video-frame {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #15130f;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--line-strong);
+      box-shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.5);
+    }
+
+    .video-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* ---------- "what it demonstrates" block ---------- */
+    .demo {
+      margin-top: 30px;
+      border: 1px solid rgba(154, 106, 29, 0.38);
+      background: rgba(154, 106, 29, 0.06);
+      border-radius: 6px;
+      padding: 20px 24px;
+    }
+
+    .demo .demo-tag {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--craft);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .demo p {
+      margin: 0;
+      font-size: 16.5px;
+      color: var(--ink-soft);
+    }
+
+    .demo strong {
+      color: var(--ink);
+    }
+
+    /* ---------- closing ---------- */
+    footer.close {
+      padding: 60px 0 90px;
+    }
+
+    footer.close .ct {
+      font-size: clamp(22px, 3.4vw, 30px);
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      margin: 0 0 14px;
+    }
+
+    footer.close p {
+      color: var(--ink-soft);
+      max-width: 60ch;
+      margin: 0 0 10px;
+    }
+
+    footer.close a.mail {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid var(--line-strong);
+    }
+
+    .sig {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink-faint);
+      letter-spacing: 0.06em;
+      margin-top: 26px;
+    }
+
+    /* ---------- responsive ---------- */
+    @media (max-width: 720px) {
+      .index {
+        grid-template-columns: 1fr;
+      }
+
+      .index a {
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+      }
+
+      body {
+        font-size: 17px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+
+    <!-- ============ MASTHEAD ============ -->
+    <header class="masthead">
+      <p class="kicker"><span class="dot"></span> Yuki Ip &nbsp;·&nbsp; Lecture &amp; interview editing reel</p>
+      <h1 class="title">Clean, professional, <em>never corporate.</em></h1>
+      <p class="lede">
+        Multicam sync, color matched across sources, pacing that holds attention without
+        visual noise. The same discipline a lecture series needs, built on a broadcast
+        background. Three pieces below, each making the case differently.
+      </p>
+
+      <!-- note -->
+      <div class="gap-note">
+        <p class="gn-tag">◆ On these pieces</p>
+        <p>
+          Broadcast on <strong>CNA</strong>, where I owned post-production: multicam edit, color,
+          on-screen text and graphics, sound. Each note below names the craft detail relevant to a
+          <strong>multicam lecture series</strong>.
+        </p>
+      </div>
+
+      <!-- index -->
+      <nav class="index" aria-label="Reel index">
+        <a href="#web3">
+          <span class="num">01</span>
+          <div class="nm">Web3 and Digital Trust</div>
+          <div class="tp">Interview · Data callouts synced to speech</div>
+        </a>
+        <a href="#quant">
+          <span class="num">02</span>
+          <div class="nm">Demystifying The Quant Edge</div>
+          <div class="tp">Interview · On-screen text synced to speech</div>
+        </a>
+        <a href="#chef">
+          <span class="num">03</span>
+          <div class="nm">Refugee Chef — Yia Vang</div>
+          <div class="tp">Multicam profile · Interview + B-roll</div>
+        </a>
+      </nav>
+    </header>
+
+    <!-- ============ 01 — WEB3 AND DIGITAL TRUST ============ -->
+    <section class="work" id="web3">
+      <div class="work-head">
+        <span class="work-index">01</span>
+        <span class="seg-chip">Interview &amp; data explainer · CNA</span>
+      </div>
+      <h2 class="work-title">Web3 and Digital Trust</h2>
+      <p class="credit">Research · Script · Direction · Edit · Sound</p>
+      <p class="work-sub">
+        A single-subject interview breaking down smart contracts, digital wallets and online
+        identity risk. Clean, high-contrast charts deploy exactly when the numbers are spoken,
+        managing the viewer's cognitive load on a dense, technical subject.
+      </p>
+
+      <div class="video-frame">
+        <iframe loading="lazy" title="Web3 and Digital Trust"
+          src="https://play.gumlet.io/embed/6a42f98d3583eb17264a1074" referrerpolicy="origin"
+          allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen;clipboard-write;"></iframe>
+      </div>
+
+      <div class="demo">
+        <p class="demo-tag">◆ Relevant to a lecture series</p>
+        <p>
+          The closest match to a <strong>single-subject lecture with text integration</strong>.
+          One speaker, one camera setup, and graphic call-outs timed to the exact word that
+          triggers them, not dropped in loosely after the cut. Proof of the instructional
+          translator instinct this brief needs: <strong>dense, technical material delivered
+            without overwhelming the viewer</strong>.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ 02 — QUANT EDGE ============ -->
+    <section class="work" id="quant">
+      <div class="work-head">
+        <span class="work-index">02</span>
+        <span class="seg-chip">Interview feature · CNA</span>
+      </div>
+      <h2 class="work-title">Demystifying The Quant Edge</h2>
+      <p class="credit">Research · Script · Direction · Edit · Sound</p>
+      <p class="work-sub">
+        A quantitative hedge fund explained end to end through a single sit-down interview —
+        its history, how it holds positions, how mathematical models drive its decisions.
+        Premium framing, a controlled grade, and a clean, non-corporate finish throughout.
+      </p>
+
+      <div class="video-frame">
+        <iframe loading="lazy" title="Demystifying The Quant Edge"
+          src="https://play.gumlet.io/embed/6a4118193583eb1726206fdc" referrerpolicy="origin"
+          allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen;clipboard-write;"></iframe>
+      </div>
+
+      <div class="demo">
+        <p class="demo-tag">◆ Relevant to a lecture series</p>
+        <p>
+          The closest sample to a single-subject lecture cut: <strong>on-screen text and graphic
+            treatments timed exactly to the speaker's words</strong>, not dropped in after the fact.
+          The grade and framing stay premium without tipping corporate — the register this brief
+          asks for. Filler, pauses and dead air are already cut tight before the graphics land,
+          so the speaker reads as <strong>professional and in command of the material</strong>.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ 03 — REFUGEE CHEF ============ -->
+    <section class="work" id="chef">
+      <div class="work-head">
+        <span class="work-index">03</span>
+        <span class="seg-chip">Documentary profile · CNA</span>
+      </div>
+      <h2 class="work-title">Refugee Chef — Yia Vang</h2>
+      <p class="credit">Post Direction · Edit · Sound &nbsp;|&nbsp; Gold World Medal, New York Festivals</p>
+      <p class="work-sub">
+        A Hmong chef in Minnesota, cut from multiple camera sources and interview audio into a
+        single coherent narrative — present-day kitchen scenes intercut with archival, color
+        matched across every source so the cuts never call attention to themselves.
+      </p>
+
+      <div class="video-frame">
+        <iframe loading="lazy" title="Refugee Chef — Yia Vang"
+          src="https://play.gumlet.io/embed/6a41d7fd8a92d68f43c6db52" referrerpolicy="origin"
+          allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen;clipboard-write;"></iframe>
+      </div>
+
+      <div class="demo">
+        <p class="demo-tag">◆ Relevant to a lecture series</p>
+        <p>
+          <strong>Multicam discipline at the center of the craft.</strong> Interview audio is
+          stripped into a narrational spine over matched B-roll using L- and J-cuts — the same
+          skill needed to cut between two speakers in a discussion segment so it feels like a
+          conversation, not an alternating split-screen. Color and pacing hold steady across
+          every source change, which is the standard this brief is asking for.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ CLOSE ============ -->
+    <footer class="close">
+      <p class="ct">The through-line</p>
+      <p>
+        Multicam sync, matched color, and a cut that disappears behind the speaker — built on
+        years of broadcast deadlines, so a tight turnaround on a long lecture series is a
+        familiar rhythm, not a risk.
+      </p>
+      <p>
+        <a class="mail" href="https://www.upwork.com/freelancers/~010414b5da3ca038af" target="_blank"
+          rel="noopener">View my Upwork profile</a>
+      </p>
+      <p class="sig">Yuki Ip · Editor</p>
+    </footer>
+
+  </div>
+</body>
+
+</html>
